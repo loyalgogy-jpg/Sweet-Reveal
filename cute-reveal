@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only For You</title>
+<style>
+    body {
+        margin: 0;
+        background: #ffe3ef;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    #box {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        width: 85%;
+        max-width: 400px;
+        box-shadow: 0 0 25px #ff95c4;
+        display: none;
+    }
+
+    #lyrics {
+        font-size: 34px;   /* 3x size */
+        font-weight: bold;
+        display: none;
+        margin-top: 20px;
+        line-height: 1.4;
+    }
+
+    button {
+        padding: 14px 28px;
+        border: none;
+        background: #ff4d88;
+        color: white;
+        border-radius: 25px;
+        font-size: 20px;
+    }
+
+    #teddy {
+        width: 150px;
+        display: none;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<h2 id="start">Only for you ❤️<br>Are you ready?</h2>
+<button onclick="start()">Ready</button>
+
+<div id="box">
+    <img id="teddy" src="teddy.png">
+    <div id="lyrics"></div>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+let lines = [
+    "Tu haseen tera naam haseen ae",
+    "Tere ishq da jaam haseen ae",
+    "Subha haseen meri shaam haseen ae",
+    "Eh be-matlabi zindagi...",
+    "Jado di tere naam haseen ae",
+    "Tere ishq da jaam haseen ae",
+    "Subha haseen meri shaam haseen ae",
+    "Eh be-matlabi zindagi...",
+    "Jado di tere naam haseen ae ❤️"
+];
+
+let i = 0;
+
+function start() {
+    document.getElementById("start").style.display = "none";
+    document.querySelector("button").style.display = "none";
+
+    document.getElementById("box").style.display = "block";
+    document.getElementById("teddy").style.display = "block";
+
+    let audio = document.getElementById("song");
+    audio.play();
+
+    showLine();
+}
+
+function showLine() {
+    if (i < lines.length) {
+        document.getElementById("lyrics").style.display = "block";
+        document.getElementById("lyrics").innerText = lines[i];
+        i++;
+
+        setTimeout(showLine, 2600);  // Change timing here to sync perfectly
+    }
+}
+</script>
+
+</body>
+</html>
