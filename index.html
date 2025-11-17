@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Only For You</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      text-align: center;
+      font-family: Arial;
+      padding-top: 100px;
+    }
+    #startBtn {
+      padding: 12px 25px;
+      background: #ff4da6;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+    }
+    #msg {
+      font-size: 28px;
+      margin-top: 20px;
+      display: none;
+    }
+    #teddy {
+      width: 150px;
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Only for You ❤️</h2>
+<button id="startBtn">Ready?</button>
+
+<p id="msg">Haseen... just like you 💖</p>
+<img id="teddy" src="teddy.png" />
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+  document.getElementById("startBtn").onclick = function () {
+    document.getElementById("music").play();
+    document.getElementById("msg").style.display = "block";
+    document.getElementById("teddy").style.display = "block";
+  };
+</script>
+
+</body>
+</html>
